@@ -1,0 +1,12 @@
+{
+  "rmse": 16.642415,
+  "training_time_sec": 699.025798,
+  "parameter_count": 36.0,
+  "interpretability_score": 0.91,
+  "fitness": 0.220682,
+  "epochs": 25.0,
+  "val_mse": 0.042989,
+  "val_r2": -0.002817,
+  "rmse_unit": "MPa",
+  "used_cache": false
+}

@@ -4,11 +4,15 @@ Train a fuzzy tree system from a config file for 100 epochs.
 
 Usage:
     python train_config_fis.py --config config.json --batch-size 64 --learning-rate 0.003
+    python train_config_fis.py --config-json '{"tree_id":"...","nodes":[...]}' --epochs 100
 """
 
 import argparse
 import sys
 from pathlib import Path
+import time
+import json
+import hashlib
 
 import jax
 import jax.numpy as jnp
@@ -86,13 +90,13 @@ def evaluate_dataset(tree, X, y, feature_names, batch_size=128):
 
 
 def train_config_fis(
-    config_file,
+    config,
     epochs=100,
     batch_size=64,
     learning_rate=0.003,
     seed=42,
 ):
-    """Train a fuzzy tree from config file for specified epochs."""
+    """Train a fuzzy tree from config payload/path for specified epochs."""
     
     # Set seed
     np.random.seed(seed)
@@ -101,11 +105,38 @@ def train_config_fis(
     # Load dataset
     (X_train, y_train, X_val, y_val), (X_scaler, y_scaler), feature_names = load_concrete_data()
     
-    print(f"Using config: {config_file}")
+    # Resolve config source into a dictionary.
+    config_dict = None
+    config_label = "inline_config"
+    if isinstance(config, dict):
+        config_dict = config
+        if config.get("tree_id"):
+            config_label = str(config["tree_id"])
+    elif isinstance(config, str):
+        candidate = Path(config)
+        if candidate.exists():
+            config_dict = json.loads(candidate.read_text())
+            config_label = candidate.stem
+        else:
+            try:
+                config_dict = json.loads(config)
+                if isinstance(config_dict, dict) and config_dict.get("tree_id"):
+                    config_label = str(config_dict["tree_id"])
+            except json.JSONDecodeError as exc:
+                raise ValueError(
+                    "config must be a dict, a valid JSON string, or an existing path to a JSON file"
+                ) from exc
+    else:
+        raise TypeError("config must be dict or str")
+
+    if not isinstance(config_dict, dict):
+        raise ValueError("Parsed config must be a JSON object")
+
+    print(f"Using config: {config_label}")
     print(f"Dataset: train={len(X_train)}, val={len(X_val)}, features={X_train.shape[1]}")
     
-    # Load tree from config
-    tree = TSKFuzzyTree.load_from_file(config_file)
+    # Load tree from config dictionary
+    tree = TSKFuzzyTree(config_dict)
     
     # Get initial parameters
     params = tree.get_all_parameters()
@@ -173,18 +204,57 @@ def train_config_fis(
             )
     
     print("\nTraining complete!")
+    # Ensure parameters are set on the tree and save trained model + metrics
+    tree.set_all_parameters(params)
+
+    config_base = config_label
+    if config_base == "inline_config":
+        config_hash = hashlib.sha1(
+            json.dumps(config_dict, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()[:10]
+        config_base = f"inline_{config_hash}"
+
+    ts = int(time.time())
+    out_dir = Path("outputs") / "trained_models" / f"{config_base}_{seed}_{ts}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    trained_tree_path = out_dir / "trained_tree.json"
+    tree.save_to_file(str(trained_tree_path))
+
+    metrics = {
+        "final_train_mse_norm": float(train_mse),
+        "final_val_mse_norm": float(val_mse),
+        "final_val_rmse_mpa": float(val_rmse_mpa),
+        "final_val_r2": float(r2),
+        "epochs": int(epoch),
+        "batch_size": int(batch_size),
+        "learning_rate": float(learning_rate),
+        "seed": int(seed),
+    }
+    with open(out_dir / "metrics.json", 'w') as mf:
+        json.dump(metrics, mf, indent=2)
+
+    print(f"Saved trained tree to: {trained_tree_path}")
+    print(f"Saved metrics to: {out_dir / 'metrics.json'}")
+
     return tree, params
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Train a fuzzy tree from a config file for 100 epochs."
+        description="Train a fuzzy tree from a config file or JSON payload."
     )
     parser.add_argument(
         "--config",
         type=str,
-        required=True,
-        help="Path to config file",
+        default=None,
+        help="Path to config JSON file",
+    )
+    parser.add_argument(
+        "--config-json",
+        type=str,
+        default=None,
+        help="Config JSON payload as a string",
     )
     parser.add_argument(
         "--batch-size",
@@ -204,18 +274,30 @@ def main():
         default=42,
         help="Random seed (default: 42)",
     )
+    parser.add_argument(
+        "--epochs",
+        type=int,
+        default=100,
+        help="Number of training epochs (default: 100)",
+    )
     
     args = parser.parse_args()
-    
-    # Verify config file exists
-    if not Path(args.config).exists():
+
+    # Require exactly one config input source.
+    if bool(args.config) == bool(args.config_json):
+        print("Error: provide exactly one of --config or --config-json.", file=sys.stderr)
+        sys.exit(1)
+
+    if args.config and not Path(args.config).exists():
         print(f"Error: Config file '{args.config}' not found.", file=sys.stderr)
         sys.exit(1)
+
+    config_input = args.config_json if args.config_json else args.config
     
-    # Train for 100 epochs
+    # Train for specified number of epochs
     train_config_fis(
-        config_file=args.config,
-        epochs=100,
+        config=config_input,
+        epochs=args.epochs,
         batch_size=args.batch_size,
         learning_rate=args.learning_rate,
         seed=args.seed,

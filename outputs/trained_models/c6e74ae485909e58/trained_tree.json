@@ -1,0 +1,455 @@
+{
+  "tree_id": "uniform_ind_1_a0",
+  "nodes": [
+    {
+      "node_id": "L0_node_0",
+      "layer": 0,
+      "tsk_config": {
+        "order": 1
+      },
+      "input_mapping": [
+        {
+          "source": "Age (day)",
+          "num_mf": 2
+        },
+        {
+          "source": "Fine Aggregate (component 7)(kg in a m^3 mixture)",
+          "num_mf": 2
+        },
+        {
+          "source": "Blast Furnace Slag (component 2)(kg in a m^3 mixture)",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 8
+      },
+      "parameters": {
+        "mf_centers": {
+          "shape": [
+            3,
+            2
+          ],
+          "values": [
+            [
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0
+            ]
+          ]
+        },
+        "mf_widths": {
+          "shape": [
+            3,
+            2
+          ],
+          "values": [
+            [
+              0.30000001192092896,
+              0.30000001192092896
+            ],
+            [
+              0.30000001192092896,
+              0.30000001192092896
+            ],
+            [
+              0.30000001192092896,
+              0.30000001192092896
+            ]
+          ]
+        },
+        "consequent_matrix": {
+          "shape": [
+            8,
+            4
+          ],
+          "values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "node_id": "L0_node_1",
+      "layer": 0,
+      "tsk_config": {
+        "order": 0
+      },
+      "input_mapping": [
+        {
+          "source": "Superplasticizer (component 5)(kg in a m^3 mixture)",
+          "num_mf": 2
+        },
+        {
+          "source": "Water  (component 4)(kg in a m^3 mixture)",
+          "num_mf": 2
+        },
+        {
+          "source": "Cement (component 1)(kg in a m^3 mixture)",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 8
+      },
+      "parameters": {
+        "mf_centers": {
+          "shape": [
+            3,
+            2
+          ],
+          "values": [
+            [
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0
+            ]
+          ]
+        },
+        "mf_widths": {
+          "shape": [
+            3,
+            2
+          ],
+          "values": [
+            [
+              0.30000001192092896,
+              0.30000001192092896
+            ],
+            [
+              0.30000001192092896,
+              0.30000001192092896
+            ],
+            [
+              0.30000001192092896,
+              0.30000001192092896
+            ]
+          ]
+        },
+        "consequent_matrix": {
+          "shape": [
+            8,
+            1
+          ],
+          "values": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "node_id": "L0_node_2",
+      "layer": 0,
+      "tsk_config": {
+        "order": 0
+      },
+      "input_mapping": [
+        {
+          "source": "Coarse Aggregate  (component 6)(kg in a m^3 mixture)",
+          "num_mf": 2
+        },
+        {
+          "source": "Fly Ash (component 3)(kg in a m^3 mixture)",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 4
+      },
+      "parameters": {
+        "mf_centers": {
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            [
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0
+            ]
+          ]
+        },
+        "mf_widths": {
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            [
+              0.30000001192092896,
+              0.30000001192092896
+            ],
+            [
+              0.30000001192092896,
+              0.30000001192092896
+            ]
+          ]
+        },
+        "consequent_matrix": {
+          "shape": [
+            4,
+            1
+          ],
+          "values": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "node_id": "L1_node_0",
+      "layer": 1,
+      "tsk_config": {
+        "order": 0
+      },
+      "input_mapping": [
+        {
+          "source": "L0_node_0",
+          "num_mf": 2
+        },
+        {
+          "source": "L0_node_1",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 4
+      },
+      "parameters": {
+        "mf_centers": {
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            [
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0
+            ]
+          ]
+        },
+        "mf_widths": {
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            [
+              0.30000001192092896,
+              0.30000001192092896
+            ],
+            [
+              0.30000001192092896,
+              0.30000001192092896
+            ]
+          ]
+        },
+        "consequent_matrix": {
+          "shape": [
+            4,
+            1
+          ],
+          "values": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "node_id": "L2_node_0",
+      "layer": 2,
+      "tsk_config": {
+        "order": 1
+      },
+      "input_mapping": [
+        {
+          "source": "L1_node_0",
+          "num_mf": 2
+        },
+        {
+          "source": "L0_node_2",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 4
+      },
+      "parameters": {
+        "mf_centers": {
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            [
+              -1.0828384160995483,
+              1.0828384160995483
+            ],
+            [
+              -1.0828384160995483,
+              1.0828384160995483
+            ]
+          ]
+        },
+        "mf_widths": {
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            [
+              0.21909508109092712,
+              0.21909508109092712
+            ],
+            [
+              0.21909508109092712,
+              0.21909508109092712
+            ]
+          ]
+        },
+        "consequent_matrix": {
+          "shape": [
+            4,
+            3
+          ],
+          "values": [
+            [
+              0.0,
+              0.0,
+              -0.0011745558585971594
+            ],
+            [
+              0.0,
+              0.0,
+              -0.0011745558585971594
+            ],
+            [
+              0.0,
+              0.0,
+              -0.0011745558585971594
+            ],
+            [
+              0.0,
+              0.0,
+              -0.0011745558585971594
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

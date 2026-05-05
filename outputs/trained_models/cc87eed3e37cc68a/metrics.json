@@ -1,0 +1,12 @@
+{
+  "rmse": 0.830657,
+  "training_time_sec": 22.483158,
+  "parameter_count": 120.0,
+  "interpretability_score": 0.93,
+  "fitness": 0.672252,
+  "epochs": 25.0,
+  "val_mse": 0.68999,
+  "y_mean": 35.870338439941406,
+  "y_std": 16.9186954498291,
+  "used_cache": false
+}
