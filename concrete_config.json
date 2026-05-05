@@ -1,0 +1,145 @@
+{
+  "tree_id": "concrete_strength_fis",
+  "nodes": [
+    {
+      "node_id": "L0_node_0",
+      "layer": 0,
+      "tsk_config": {
+        "order": 1
+      },
+      "input_mapping": [
+        {
+          "source": "Cement (component 1)(kg in a m^3 mixture)",
+          "num_mf": 2
+        },
+        {
+          "source": "Blast Furnace Slag (component 2)(kg in a m^3 mixture)",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 4
+      }
+    },
+    {
+      "node_id": "L0_node_1",
+      "layer": 0,
+      "tsk_config": {
+        "order": 1
+      },
+      "input_mapping": [
+        {
+          "source": "Fly Ash (component 3)(kg in a m^3 mixture)",
+          "num_mf": 2
+        },
+        {
+          "source": "Water  (component 4)(kg in a m^3 mixture)",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 4
+      }
+    },
+    {
+      "node_id": "L0_node_2",
+      "layer": 0,
+      "tsk_config": {
+        "order": 1
+      },
+      "input_mapping": [
+        {
+          "source": "Superplasticizer (component 5)(kg in a m^3 mixture)",
+          "num_mf": 2
+        },
+        {
+          "source": "Coarse Aggregate  (component 6)(kg in a m^3 mixture)",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 4
+      }
+    },
+    {
+      "node_id": "L0_node_3",
+      "layer": 0,
+      "tsk_config": {
+        "order": 1
+      },
+      "input_mapping": [
+        {
+          "source": "Fine Aggregate (component 7)(kg in a m^3 mixture)",
+          "num_mf": 2
+        },
+        {
+          "source": "Age (day)",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 4
+      }
+    },
+    {
+      "node_id": "L1_node_0",
+      "layer": 1,
+      "tsk_config": {
+        "order": 1
+      },
+      "input_mapping": [
+        {
+          "source": "L0_node_0",
+          "num_mf": 2
+        },
+        {
+          "source": "L0_node_1",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 4
+      }
+    },
+    {
+      "node_id": "L1_node_1",
+      "layer": 1,
+      "tsk_config": {
+        "order": 1
+      },
+      "input_mapping": [
+        {
+          "source": "L0_node_2",
+          "num_mf": 2
+        },
+        {
+          "source": "L0_node_3",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 4
+      }
+    },
+    {
+      "node_id": "L2_node_0",
+      "layer": 2,
+      "tsk_config": {
+        "order": 0
+      },
+      "input_mapping": [
+        {
+          "source": "L1_node_0",
+          "num_mf": 2
+        },
+        {
+          "source": "L1_node_1",
+          "num_mf": 2
+        }
+      ],
+      "rule_base_meta": {
+        "total_rules": 4
+      }
+    }
+  ]
+}
